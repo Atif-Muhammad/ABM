@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Configuration & Data -->
+    <script src="js/api-config.js"></script>
+    <script src="js/tailwind-config.js"></script>
+    <script src="js/dialog.js"></script>
+    <script src="js/products.js"></script>
+
+    <!-- Components -->
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+
+    <!-- Main Logic -->
+    <script src="js/main.js" defer></script>
+    <script src="js/hero-slider.js" defer></script>
+    <script src="js/contact.js" defer></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom Animation Classes */
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1s ease-out;
+        }
+
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 1s ease-out;
+        }
+
+        .scroll-animate-left.active,
+        .scroll-animate-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-aesthetic-black overflow-x-hidden" data-page="new-machines">
+
+    <!-- Navbar Container -->
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section -->
+    <section class="relative w-full h-screen overflow-hidden">
+        <div id="hero-slider" class="absolute inset-0 w-full h-full">
+            <!-- Slides injected by JS -->
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <svg class="w-10 h-10 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Products & Vision Section -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center">
+                <span class="text-soft-green font-semibold tracking-wider uppercase text-sm">Our Mission</span>
+                <h2 class="text-4xl font-heading font-bold mt-2 text-navy-dark">Products & Vision</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Left: Text -->
+                <div class="scroll-animate-left">
+                    <h3 class="text-2xl font-semibold mb-6 text-navy-dark leading-tight">Engineering Solutions for a
+                        Smarter Tomorrow</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        At <b>ABM</b>, we provide reliable engineering machines and laboratory solutions in
+                        <b>Pakistan</b>. Our goal is to make quality machines easy to find, easy to use, and easy to
+                        maintain. We help customers buy the right equipment and also support them with proper service
+                        and repair.
+                        <br>
+                        <br>
+                        We deal in New Machines, Old Machines, Parts, and Reagents, and we also offer machine
+                        installation, maintenance, and repair services. Every product we provide is selected for its
+                        quality, durability, and performance.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        At <b>ABM</b>, we believe in trust, quality, and customer satisfaction. Our focus is to give
+                        practical solutions that help laboratories, hospitals, and businesses work smoothly and
+                        confidently.
+                    </p>
+                    <a href="about-us.html"
+                        class="inline-block bg-medical-blue text-white px-8 py-3 rounded-full font-medium hover:bg-blue-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Learn More About Us
+                    </a>
+                </div>
+
+                <!-- Right: Image -->
+                <div class="relative scroll-animate-right">
+                    <div class="absolute inset-0 bg-soft-green/10 rounded-2xl transform translate-x-4 translate-y-4">
+                    </div>
+                    <img src="index1.jpg" alt="Laboratory Vision"
+                        class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px] z-10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 text-center">
+                <span class="text-medical-blue font-semibold tracking-wider uppercase text-sm">Top Picks</span>
+                <h2 class="text-4xl font-heading font-bold mt-2 text-navy-dark">Featured Machines</h2>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" data-page="new-machines"
+                data-limit="4" data-random="true">
+                <!-- Products injected by JS -->
+                <div class="col-span-full text-center py-20 text-gray-400">Loading machines...</div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="new-machines.html"
+                    class="inline-flex items-center gap-2 text-medical-blue font-bold hover:gap-4 transition-all">
+                    View All Products
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <span class="text-medical-blue font-semibold tracking-wider uppercase text-sm">Get in Touch</span>
+                    <h2 class="text-4xl font-heading font-bold mt-2 mb-6 text-navy-dark">Let's Discuss Your Laboratory
+                        Needs</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Have questions about our machines or reagents? Our team of experts is ready to help you find the
+                        right solutions for your lab.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-medical-blue shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-dark">Our Location</h4>
+                                <p id="contact-location" class="text-gray-600">Karachi, Pakistan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center text-soft-green shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-dark">Phone</h4>
+                                <p id="contact-phone" class="text-gray-600">+92 321 2169542</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center text-purple-600 shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-dark">Email</h4>
+                                <p id="contact-email" class="text-gray-600">info@abm-diagnostics.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    // Hydrate contact info from settings
+                    document.addEventListener('DOMContentLoaded', async () => {
+                        try {
+                            const response = await fetch(`${API_BASE_URL}/api/settings`);
+                            const result = await response.json();
+                            if (result?.success && result.data) {
+                                if (result.data.location) document.getElementById('contact-location').textContent = result.data.location;
+                                if (result.data.phone) document.getElementById('contact-phone').textContent = result.data.phone;
+                                if (result.data.email) document.getElementById('contact-email').textContent = result.data.email;
+                            }
+                        } catch (e) {
+                            console.warn('Home: Could not load dynamic contact info.');
+                        }
+                    });
+                </script>
+
+                <!-- Contact Form -->
+                <div class="bg-gray-50 p-8 lg:p-12 rounded-3xl shadow-sm border border-gray-100">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="name" required
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-medical-blue focus:border-transparent outline-none transition"
+                                    placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email
+                                    Address</label>
+                                <input type="email" id="email" required
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-medical-blue focus:border-transparent outline-none transition"
+                                    placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-medical-blue focus:border-transparent outline-none transition"
+                                placeholder="+92 XXX XXXXXXX">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Your
+                                Message</label>
+                            <textarea id="message" rows="4" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-medical-blue focus:border-transparent outline-none transition"
+                                placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-medical-blue text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+
+</body>
+
+</html>
